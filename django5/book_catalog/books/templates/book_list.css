@@ -1,0 +1,57 @@
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.book-card {
+    display: flex;
+    align-items: flex-start;
+    text-decoration: none;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: inherit;
+}
+
+.book-card:hover {
+    transform: scale(1.02);
+}
+
+.book-card img {
+    width: 300px;
+    height: auto;
+    border-radius: 5px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.book-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.book-info h2 {
+    margin: 0 0 5px;
+    font-size: 30px;
+}
+
+.book-info h2 a {
+    text-decoration: none;
+    color: #0a0f1f;
+    transition: color 0.3s;
+}
+
+.book-info h2 a:hover {
+    color: #0a0f1f;
+}
+
+.book-info p {
+    margin: 5px 0;
+    font-size: 20px;
+    color: #444;
+}
+

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Регистрация{% endblock %}
+{% block content %}
+
+<h2>Регистрация</h2>
+
+<form method="post" action="{% url 'signup' %}" class="SignUpForm">
+    {% csrf_token %}
+
+    <label for="username">Логин:</label>
+    {{ form.username }}
+    {{ form.username.errors }}
+
+    <label for="email">Email:</label>
+    {{ form.email }}
+    {{ form.email.errors }}
+
+    <label for="password1">Пароль:</label>
+    {{ form.password1 }}
+    {{ form.password1.errors }}
+
+    <label for="password2">Повторите пароль:</label>
+    {{ form.password2 }}
+    {{ form.password2.errors }}
+
+    <button type="submit">Создать аккаунт</button>
+</form>
+{% endblock %}

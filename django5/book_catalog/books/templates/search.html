@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Поиск книг{% endblock %}
+
+{% block content %}
+<div class="search-container">
+    <div class="search-panel">
+        <h1>Поиск книги:</h1>
+        <form method="get" action="{% url 'search' %}" class="search-form">
+            <input type="text" name="q" placeholder="Введите название книги" class="search-input" autocomplete="off" value="{{ query }}">
+            <button type="submit">Искать</button>
+        </form>
+    </div>
+    <div class="result-container">
+        {% if books %}
+            <h3>Результаты поиска:</h3>
+            <ul>
+                {% for book in books %}
+                    <li><b><a href="{% url 'book_detail' book.id %}">{{ book.name }}</a></b></li>
+                {% endfor %}
+            </ul>
+        {% elif query %}
+            <h3>Ничего не найдено</h3>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
